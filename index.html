@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a30d19">
+<meta name="description" content="Digital contact card for Yonjhel Datiles Calipayan, IT Technical Support at the City Mayor's Office, Calbayog City.">
+<title>Yonjhel Datiles Calipayan | Digital Contact Card</title>
+<style>
+:root{--red:#a30d19;--ink:#20232a;--muted:#69717d;--line:#eceef1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;background:linear-gradient(145deg,#f7f7f8,#eceef2);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);display:grid;place-items:center}
+.card{width:min(100%,440px);background:#fff;border-radius:25px;overflow:hidden;box-shadow:0 18px 55px #252a351a}
+.hero{background:linear-gradient(135deg,#a30d19,#710812);color:#fff;padding:38px 26px 32px;text-align:center}
+.monogram{width:76px;height:76px;border:2px solid #ffffffa6;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;font-size:24px;font-weight:800;letter-spacing:1px;background:#ffffff18}
+h1{font-size:25px;line-height:1.2;margin:0;font-weight:800}.role{font-size:14px;font-weight:650;margin:11px 0 5px}.office{font-size:13px;color:#ffffffd9;margin:0}
+.content{padding:25px 24px 27px}.section-title{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 0 13px}
+.contact{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.ico{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:#fff0f1;color:var(--red);display:grid;place-items:center;font-size:17px;font-weight:800}
+.info{min-width:0}.label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}.value{font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.btn{border:0;border-radius:12px;padding:14px 10px;text-align:center;text-decoration:none;font-size:13px;font-weight:750;cursor:pointer}.primary{background:var(--red);color:#fff}.secondary{background:#fff0f1;color:var(--red);border:1px solid #f4d5d8}
+.footer{text-align:center;padding:0 20px 23px;color:#8b929c;font-size:11px}
+@media(max-width:360px){h1{font-size:22px}.content{padding:22px 19px}.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="card">
+<header class="hero">
+<div class="monogram" aria-hidden="true">YC</div>
+<h1>Yonjhel Datiles<br>Calipayan</h1>
+<p class="role">IT Technical Support</p>
+<p class="office">City Mayor's Office · Calbayog City</p>
+</header>
+<section class="content" aria-label="Contact details">
+<p class="section-title">Contact information</p>
+<a class="contact" href="tel:+639678399400"><span class="ico" aria-hidden="true">☎</span><span class="info"><span class="label">Mobile</span><span class="value">+63 967 839 9400</span></span></a>
+<a class="contact" href="mailto:yonjhel@gmail.com"><span class="ico" aria-hidden="true">✉</span><span class="info"><span class="label">Email</span><span class="value">yonjhel@gmail.com</span></span></a>
+<a class="contact" href="https://www.facebook.com/cuteYon09" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">f</span><span class="info"><span class="label">Facebook</span><span class="value">facebook.com/cuteYon09</span></span></a>
+<a class="contact" href="https://www.linkedin.com/in/yonjhel-calipayan-299b10134/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">in</span><span class="info"><span class="label">LinkedIn</span><span class="value">Yonjhel Calipayan</span></span></a>
+<a class="contact" href="https://www.google.com/maps/search/?api=1&query=Calbayog+City%2C+Samar%2C+Philippines" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">⌖</span><span class="info"><span class="label">Location</span><span class="value">Calbayog City, Samar, Philippines</span></span></a>
+<div class="actions">
+<button class="btn primary" id="save">＋ Save Contact</button>
+<a class="btn secondary" href="mailto:yonjhel@gmail.com">Send Email</a>
+</div>
+</section>
+<footer class="footer">Digital contact card · Yonjhel Datiles Calipayan</footer>
+</main>
+<script>
+document.getElementById('save').addEventListener('click',function(){
+ const vcard = ['BEGIN:VCARD','VERSION:3.0','N:Calipayan;Yonjhel Datiles;;;','FN:Yonjhel Datiles Calipayan',"ORG:City Mayor's Office, Calbayog City",'TITLE:IT Technical Support','TEL;TYPE=CELL:+639678399400','EMAIL:yonjhel@gmail.com','URL:https://www.facebook.com/cuteYon09','URL:https://www.linkedin.com/in/yonjhel-calipayan-299b10134/','ADR;TYPE=WORK:;;Calbayog City;Samar;;;Philippines','END:VCARD'].join('\r\n');
+ const blob=new Blob([vcard],{type:'text/vcard;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Yonjhel-Calipayan.vcf';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
